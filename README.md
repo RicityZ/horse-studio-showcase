@@ -1,5 +1,7 @@
 # 🐴 Horse Studio
 
+[![Demo tests](https://github.com/RicityZ/horse-studio-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/RicityZ/horse-studio-showcase/actions/workflows/tests.yml) [![Pages](https://github.com/RicityZ/horse-studio-showcase/actions/workflows/pages.yml/badge.svg)](https://ricityz.github.io/horse-studio-showcase/) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **An autonomous, multi-language studio that turns real video dialogue into short phrase-teaching
 clips and publishes them, three a day, one Facebook page per language, with no manual steps.**
 
