@@ -109,7 +109,22 @@ Express jumps the queue (the routine job C finishes its current clip and yields 
 lock), takes priority on the shared YouTube lock, and its tokens are billed to lane `express`,
 outside the daily routine budget.
 
-## 3.5 Schedule
+## 3.5 Numbers that shaped the pipeline
+
+All of these come from comments next to the settings in production, written when each value was tuned:
+
+| Setting | Value | Why |
+|---|---|---|
+| `CANDIDATE_SCENES` | 8 | spare candidates, because C2–C4 reject some scenes |
+| `CUT_WORKERS` / `CUT_TIMEOUT` | 4 / 60 s | a normal scene downloads in 6–12 s; the old 180 s wait was dropped in favour of using another scene |
+| `SCENE_SEC` | 2.7 s | 4–5 scenes reach the 10 s minimum without padding |
+| `HARD_MIN_SCENES` | 10 | only ~18 % of the scenes for hard phrases pass every gate |
+| `EXPRESS_MIN_SCENES` | 5 | very short scenes (~1.2 s) fail C3 almost half the time |
+| `SCREEN_MIN_SCENES` | 6 | minimum number of distinct, meaning-matched scenes after the context screen; the threshold was measured on 58 phrases |
+| B4 batch | 12 phrases ≈ 7 000 tokens | why routine work is split across days when the budget is tight |
+| `RETRY_AFTER_HOURS` / `RETRY_MAX_FAILS` | 24 h / 3 | a phrase that failed for lack of scenes gets another chance after the library grows |
+
+## 3.6 Schedule
 
 ```mermaid
 gantt

@@ -162,7 +162,17 @@ sequenceDiagram
 Stored id = `<PREFIX>_<site id>`, split at the first `_`. Never `:` (NTFS alternate data streams);
 every filename goes through `safe_name()`.
 
-## 2.5 The demo in this repo
+## 2.5 Trade-offs
+
+| Choice | Gained | Paid |
+|---|---|---|
+| `lang.py` is Python code, not config | full power: jieba, regexes, custom profanity rules | a product can run arbitrary code → products are trusted, owner-reviewed repos |
+| tokens on a `words` table instead of FTS search | the same tokenizer for subtitles, phrases and Whisper; works per character for Chinese | a bigger table (one row per spoken word) → index on `word`, and mining samples at most 4 000 videos so RAM stays bounded |
+| per-key settings layers | the owner tunes from the UI without touching files, and nothing is silently overridden | the loader is stricter (unknown or misplaced keys are errors), so a misconfigured product fails loudly at start |
+| config resolved once at import | every module sees the same values, and they are simple to read | the product must be chosen *before* `core.config` is imported → `core.run` handles `--product` first |
+| CLI-based AI (Claude Code) instead of an SDK | same account and quota as interactive use; prompts are plain files | parsing JSON out of text; timeouts and quota messages are handled in one gateway |
+
+## 2.6 The demo in this repo
 
 [`demo/horse_demo`](../demo/horse_demo) is a ~900-line, standard-library-only re-implementation of
 this design: same contract shape (`product.toml`, `lang.py`, `layout.toml`), same table and status

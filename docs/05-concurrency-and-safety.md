@@ -86,3 +86,19 @@ Other hard rules in code:
 - 2 clips removed/blocked within 7 days → posting switched off; their source videos blacklisted.
 - 3 consecutive job failures → the department stops itself and waits for the owner.
 - Secrets are never logged, printed or returned by any API; the hub reads only `FB_PAGE_ID` (for the duplicate check).
+
+## 5.5 Failure modes and what the system does
+
+| Failure | Detection | Response |
+|---|---|---|
+| job crashes | non-zero exit, `job_runs.ok = 0` | `dept_status.fails += 1`; at 3 the department stops and the owner is told |
+| job hangs | owner presses cancel, or the launcher stops | watcher kills the job's child processes; `Cancelled` stops the job at its next checkpoint |
+| killed in the middle of a clip | phrase stuck in `producing` | returned to the queue automatically |
+| lock holder dies | PID dead, or no heartbeat for 30 min | the next waiter takes the lock over |
+| YouTube 403/429 | `SourceBlocked` | job A stops this round with "update yt-dlp"; it never hammers the site |
+| no subtitles | adapter returns `"none"` | Whisper transcription if the product allows it, otherwise `has_subs=0` |
+| token expired (FB 190/200) | Graph API error code | posting off, owner told |
+| clip removed / blocked / muted | job E status check | source videos blacklisted; 2 in 7 days → posting off |
+| token budget reached | gateway check before each call | department `waiting`; work resumes next run |
+| account quota hit | error text from the CLI | `shared/quota.json` stops every product until the reset time |
+| stock empty at a slot | job D | waits up to 50 min if a clip is being produced, otherwise skips the slot with a warning; it never posts unchecked work |
