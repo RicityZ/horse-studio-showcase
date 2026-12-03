@@ -14,6 +14,7 @@ clips and publishes them, three a day, one Facebook page per language, with no m
 ## Contents
 
 - [The problem](#the-problem)
+- [The production UI](#the-production-ui)
 - [What it does, end to end](#what-it-does-end-to-end)
 - [Architecture in one minute](#architecture-in-one-minute)
 - [Engineering highlights](#engineering-highlights)
@@ -37,10 +38,34 @@ something a person keeps up.
 The goal was a system that runs a whole "studio" by itself, can be trusted not to post anything
 wrong, and makes adding a new language a configuration job rather than a rewrite.
 
+## The production UI
+
+Screenshots of the **real web UI** (React + TypeScript, served by `core`). They were taken in its built-in demo mode
+(`core.run web --demo`): an in-memory database filled with synthetic history, no AI calls, no network, and posting disabled.
+So the phrases, view counts and channels below are **sample data**, not the live pages' numbers.
+
+**The office.** Each department is a horse at its own desk. When work moves from one department to the next, the horse
+walks a scroll (phrase), a film (scene) or a can (clip) to the next desk, driven by the `events` stream. The chalkboard
+shows the next post slot and each department's schedule. The bell is the express lane.
+
+![production UI: pixel-art office](docs/assets/real-office.png)
+
+**Stats.** The production chart and the top 5 reasons for failing; the pass rate of every gate (B5–C6); tokens
+per day split into routine and express, and per agent; the library and stock; Facebook results by slot; and
+system health: failed jobs (e.g. a YouTube 429 handled by stopping the round), removed clips, blacklisted videos, and
+proposals written by the agents.
+
+![production UI: stats](docs/assets/real-stats.png)
+
+**Dashboard.** Every Facebook and TikTok post with plays, reach, engagement and status. It has filters by period,
+type and slot, and a CSV export.
+
+![production UI: dashboard](docs/assets/real-dashboard.png)
+
 ## What it does, end to end
 
 ![dashboard](docs/assets/dashboard.png)
-<sub>The demo dashboard: six departments per language, phrase pipeline, gate pass rates, token budget, clips and the live event feed.</sub>
+<sub>The dashboard of the standard-library demo in this repo: six departments per language, phrase pipeline, gate pass rates, token budget, clips and the live event feed.</sub>
 
 | Step | Department | What happens |
 |---|---|---|
