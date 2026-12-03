@@ -48,7 +48,9 @@ So the phrases, view counts and channels below are **sample data**, not the live
 walks a scroll (phrase), a film (scene) or a can (clip) to the next desk, driven by the `events` stream. The chalkboard
 shows the next post slot and each department's schedule. The bell is the express lane.
 
-![production UI: pixel-art office](docs/assets/real-office.png)
+![production UI: pixel-art office, animated](docs/assets/office.gif)
+
+<sub>Recorded from the real UI in demo mode (17 s loop): horses carry work between desks as events arrive.</sub>
 
 **Stats.** The production chart and the top 5 reasons for failing; the pass rate of every gate (B5–C6); tokens
 per day split into routine and express, and per agent; the library and stock; Facebook results by slot; and
