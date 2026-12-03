@@ -1,0 +1,53 @@
+[canvas]
+width = 1080
+height = 1920
+box_x = 129
+box_y = 515
+box_w = 822
+box_h = 636
+max_w = 980
+
+[[row]]
+field = "phrase_lines[0]"
+size = 140
+y = 200
+when_lines = 2
+
+[[row]]
+field = "phrase_lines[1]"
+size = 110
+y = 350
+when_lines = 2
+
+[[row]]
+field = "phrase_lines[0]"
+size = 140
+y = 280
+when_lines = 1
+
+[[row]]
+field = "reading"
+size = 56
+y = 455
+wrap = "()"
+
+[[row]]
+field = "meaning"
+size = 110
+y = 1310
+
+[[row]]
+field = "explain_lines"
+size = 48
+y = [1430]
+wrap = "()"
+
+[[row]]
+field = "example_en"
+size = 50
+y = 1577
+
+[[row]]
+field = "example_th"
+size = 44
+y = 1657

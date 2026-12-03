@@ -1,0 +1,22 @@
+id = "demo-zh"
+name = "Demo ZH → TH"
+lang = "zh"
+core_version = ">=1.0,<2.0"
+port = 8772
+color = "#2E7D6B"
+post_slots = ["06:00", "12:00", "18:00"]
+library_slots = ["09:00"]
+
+[budget]
+daily_tokens = 9000
+
+[sources]
+adapters = ["fake"]
+channels = ["dramaA", "dramaB"]
+
+[publish]                 # mock page: page_guard compares the page the token belongs to with the expected id
+page_id = "100000000000002"
+token_page_id = "100000000000002"
+
+[overrides]
+MIN_SCENES = 3

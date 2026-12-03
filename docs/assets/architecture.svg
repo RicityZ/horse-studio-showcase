@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, Tahoma, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a66"/></marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="#f6f1e7"/>
+  <text x="40" y="58" font-size="30" font-weight="700" fill="#2b2118">🐴 Horse Studio — architecture</text>
+  <text x="40" y="88" font-size="16" fill="#7a6a58">1 language = 1 system = 1 folder = 1 git repo = 1 page · shared core engine · one hub</text>
+
+  <!-- hub repo -->
+  <rect x="40" y="115" width="760" height="330" rx="18" fill="#fffdf8" stroke="#e6dccb" filter="url(#sh)"/>
+  <text x="64" y="147" font-size="15" font-weight="700" fill="#7a6a58">HUB REPO (shared code)</text>
+  <g font-size="15" fill="#2b2118">
+    <rect x="64" y="162" width="160" height="64" rx="12" fill="#efe6d6"/><text x="80" y="190" font-weight="700">launcher</text><text x="80" y="211" font-size="12" fill="#7a6a58">start / graceful stop</text>
+    <rect x="240" y="162" width="160" height="64" rx="12" fill="#efe6d6"/><text x="256" y="190" font-weight="700">hub :8765</text><text x="256" y="211" font-size="12" fill="#7a6a58">UI + reverse proxy</text>
+    <rect x="416" y="162" width="160" height="64" rx="12" fill="#efe6d6"/><text x="432" y="190" font-weight="700">scheduler</text><text x="432" y="211" font-size="12" fill="#7a6a58">asks “what is due?”</text>
+    <rect x="592" y="162" width="184" height="64" rx="12" fill="#efe6d6"/><text x="608" y="190" font-weight="700">Discord bot</text><text x="608" y="211" font-size="12" fill="#7a6a58">owner commands</text>
+  </g>
+  <rect x="64" y="244" width="712" height="110" rx="14" fill="#2b2118"/>
+  <text x="84" y="274" font-size="17" font-weight="700" fill="#e8c27a">core/  — the engine (Python, ~10k lines)</text>
+  <g font-size="13" fill="#fbf6ec">
+    <text x="84" y="302">pipeline A→E · express</text><text x="270" y="302">ai · 6 department agents</text><text x="470" y="302">media · render · Whisper · checks</text>
+    <text x="84" y="330">sources · youtube · bilibili</text><text x="270" y="330">publish · page_guard</text><text x="470" y="330">data · ops (locks, cancel, budget)</text>
+  </g>
+  <rect x="64" y="370" width="345" height="56" rx="12" fill="#fff" stroke="#e6dccb"/>
+  <text x="80" y="404" font-size="14" fill="#2b2118">frontend/ React + TS · pixel office</text>
+  <rect x="425" y="370" width="351" height="56" rx="12" fill="#fff" stroke="#c98a1b" stroke-dasharray="5 4"/>
+  <text x="441" y="395" font-size="14" font-weight="700" fill="#2b2118">shared/</text>
+  <text x="441" y="414" font-size="12" fill="#7a6a58">gpu.lock · youtube.lock · token_ledger · quota</text>
+
+  <!-- products -->
+  <g filter="url(#sh)">
+    <rect x="40" y="480" width="370" height="200" rx="18" fill="#fffdf8" stroke="#e8c27a" stroke-width="3"/>
+    <rect x="430" y="480" width="370" height="200" rx="18" fill="#fffdf8" stroke="#2E7D6B" stroke-width="3"/>
+  </g>
+  <text x="64" y="516" font-size="19" font-weight="700" fill="#2b2118">horse-en/  :8771</text>
+  <text x="454" y="516" font-size="19" font-weight="700" fill="#2b2118">horse-zh/  :8772</text>
+  <g font-size="13" fill="#5a4a38">
+    <text x="64" y="546">product.toml · lang.py · layout.toml</text><text x="64" y="568">prompts/ (11) · wordlists/ · .env (page)</text>
+    <text x="64" y="590">data/studio.db · stock/ · posted/</text><text x="64" y="620" fill="#7a6a58">English → Thai · Whisper base.en</text>
+    <text x="64" y="642" fill="#7a6a58">own git repo · own Facebook page</text>
+    <text x="454" y="546">product.toml · lang.py (jieba)</text><text x="454" y="568">layout fit=pad (keeps burned subs)</text>
+    <text x="454" y="590">data/studio.db · stock/ · posted/</text><text x="454" y="620" fill="#7a6a58">Chinese → Thai · Bilibili + Whisper</text>
+    <text x="454" y="642" fill="#7a6a58">own git repo · own Facebook page</text>
+  </g>
+  <g stroke="#8a7a66" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M300 445 C300 462 225 462 225 478"/><path d="M500 445 C500 462 615 462 615 478"/>
+  </g>
+  <text x="330" y="470" font-size="12" fill="#7a6a58">/api/p/&lt;id&gt;/v1 → product API</text>
+
+  <!-- external -->
+  <g font-size="15">
+    <rect x="860" y="115" width="380" height="565" rx="18" fill="#fffdf8" stroke="#e6dccb" filter="url(#sh)"/>
+    <text x="884" y="147" font-size="15" font-weight="700" fill="#7a6a58">OUTSIDE WORLD</text>
+    <rect x="884" y="168" width="332" height="72" rx="12" fill="#fde9e4"/><text x="904" y="198" font-weight="700">YouTube · Bilibili</text><text x="904" y="222" font-size="12" fill="#7a6a58">yt-dlp · one IP → youtube.lock</text>
+    <rect x="884" y="258" width="332" height="72" rx="12" fill="#ece6fb"/><text x="904" y="288" font-weight="700">Claude (CLI)</text><text x="904" y="312" font-size="12" fill="#7a6a58">per-product daily token budget</text>
+    <rect x="884" y="348" width="332" height="72" rx="12" fill="#e3eefb"/><text x="904" y="378" font-weight="700">Facebook Pages · TikTok</text><text x="904" y="402" font-size="12" fill="#7a6a58">page guard before every post</text>
+    <rect x="884" y="438" width="332" height="72" rx="12" fill="#e4f3e7"/><text x="904" y="468" font-weight="700">RTX 4060 · CUDA / NVENC</text><text x="904" y="492" font-size="12" fill="#7a6a58">Whisper fp16 · ffmpeg · gpu.lock</text>
+    <rect x="884" y="528" width="332" height="132" rx="12" fill="#f6f1e7"/>
+    <text x="904" y="558" font-weight="700">Daily output per page</text>
+    <text x="904" y="584" font-size="13" fill="#5a4a38">3 vertical clips · 10–15 s</text>
+    <text x="904" y="606" font-size="13" fill="#5a4a38">1 phrase × 4–6 real scenes</text>
+    <text x="904" y="628" font-size="13" fill="#5a4a38">7 quality gates · rework loops</text>
+    <text x="904" y="650" font-size="13" fill="#5a4a38">zero manual steps</text>
+  </g>
+  <g stroke="#8a7a66" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M800 300 L880 204"/><path d="M800 300 L880 294"/><path d="M800 300 L880 384"/><path d="M800 300 L880 474"/>
+  </g>
+</svg>

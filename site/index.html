@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horse Studio — Demo Hub</title>
+<style>
+  :root { --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2118; --mute:#7a6a58; --line:#e6dccb;
+          --ok:#3f8f5a; --warn:#c98a1b; --err:#c0392b; --work:#2f6fb0; }
+  * { box-sizing:border-box }
+  body { margin:0; font-family: "Segoe UI", Tahoma, "Noto Sans Thai", "Noto Sans SC", sans-serif;
+         background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px; display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--line);
+           background:var(--card); position:sticky; top:0; z-index:2 }
+  header h1 { font-size:20px; margin:0 } header .tag { color:var(--mute); font-size:13px }
+  header .mode { margin-left:auto; font-size:12px; padding:4px 10px; border-radius:99px; background:#efe6d6 }
+  main { display:grid; grid-template-columns:repeat(auto-fit,minmax(560px,1fr)); gap:22px; padding:22px 28px }
+  .product { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden }
+  .product > .top { padding:14px 18px; border-top:6px solid var(--c); display:flex; align-items:baseline; gap:10px }
+  .product h2 { margin:0; font-size:18px } .chip { font-size:12px; padding:2px 8px; border-radius:99px; background:#f1ead9 }
+  .chip.on { background:#dff1e4; color:var(--ok) } .chip.off { background:#f8e1de; color:var(--err) }
+  section { padding:10px 18px 16px } section h3 { font-size:13px; color:var(--mute); margin:6px 0 10px; font-weight:600;
+           text-transform:uppercase; letter-spacing:.04em }
+  .depts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+  .dept { border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; position:relative }
+  .dept b { display:block; font-size:14px } .dept .msg { color:var(--mute); font-size:12px; min-height:2.4em }
+  .dept .horse { font-size:22px; float:right } .dept.working .horse { animation:trot .5s infinite alternate }
+  .dept.working { border-color:var(--work) } .dept.waiting { border-color:var(--warn) }
+  .dept.error,.dept.stopped { border-color:var(--err); background:#fdf1ef }
+  @keyframes trot { from { transform:translateY(0) } to { transform:translateY(-4px) } }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+  .kpi { background:#faf5ea; border-radius:10px; padding:8px 10px } .kpi .v { font-size:22px; font-weight:700 }
+  .kpi .l { font-size:12px; color:var(--mute) }
+  .bar { height:10px; background:#efe6d6; border-radius:99px; overflow:hidden } .bar > i { display:block; height:100%; background:var(--c) }
+  .gates { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; font-size:12px; text-align:center }
+  .gate .ring { width:46px; height:46px; margin:0 auto 4px; border-radius:50%;
+                background:conic-gradient(var(--ok) calc(var(--p)*1%), #f3d6d1 0); display:grid; place-items:center }
+  .gate .ring span { background:var(--card); width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:11px }
+  .funnel { display:flex; gap:4px; font-size:12px } .funnel div { flex:1; text-align:center; padding:6px 2px; border-radius:8px; background:#f3ecdf }
+  .funnel div b { display:block; font-size:18px }
+  .clips { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px }
+  .clips figure { margin:0; flex:0 0 120px } .clips img { width:120px; border-radius:8px; border:1px solid var(--line); background:#fff }
+  .clips figcaption { font-size:11px; color:var(--mute) }
+  .feed { max-height:230px; overflow:auto; font-size:12.5px; border-top:1px solid var(--line) }
+  .feed div { padding:5px 0; border-bottom:1px dashed var(--line); display:flex; gap:8px }
+  .feed .t { color:var(--mute); flex:0 0 58px } .feed .d { flex:0 0 74px; font-weight:600 }
+  .feed .warn { color:var(--warn) } .feed .error { color:var(--err) } .feed .handoff { color:var(--work) }
+  .run { display:flex; gap:6px; flex-wrap:wrap } .run button { border:1px solid var(--line); background:#fff; border-radius:8px;
+         padding:5px 10px; cursor:pointer; font:inherit; font-size:12px } .run button:hover { border-color:var(--c) }
+  footer { text-align:center; color:var(--mute); font-size:12px; padding:10px 0 30px }
+</style>
+</head>
+<body>
+<header>
+  <h1>🐴 Horse Studio</h1><span class="tag">ระบบผลิตคลิปสอนวลีอัตโนมัติ · 1 ภาษา = 1 ระบบ = 1 เพจ</span>
+  <span class="mode" id="mode">…</span>
+</header>
+<main id="app"></main>
+<footer>Demo data is synthetic · AI, video sources and publishing are mocked</footer>
+<script>
+const HORSE = {library:"📚", creative:"✍️", editor:"🧐", editing:"🎬", inspector:"🔍", courier:"📮"};
+const STATE_TH = {idle:"ว่าง", working:"กำลังทำ", waiting:"รอคิว", error:"ผิดพลาด", stopped:"หยุด"};
+const JOBS = ["library","phrases","produce","publish","insights"];
+let LIVE = true, SNAP = null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function get(path) {
+  if (LIVE) { try { const r = await fetch(path); if (r.ok) return r.json(); } catch (e) {} LIVE = false; }
+  SNAP = SNAP || await (await fetch("data.json")).json();
+  if (path === "/api/products") return SNAP.products;
+  const [, , , id, what] = path.split("?")[0].split("/");
+  return SNAP[what][id];
+}
+
+function product(p, events, clips) {
+  const ph = p.phrases, cl = p.clips, sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+  const pct = Math.min(100, 100 * p.tokens_today / p.token_budget);
+  return `<div class="product" style="--c:${p.color}">
+    <div class="top"><h2>${esc(p.name)}</h2><span class="chip">${esc(p.lang_name_th)} → ไทย</span>
+      <span class="chip ${p.posting_enabled ? "on" : "off"}">${p.posting_enabled ? "โพสต์: เปิด (เพจจำลอง)" : "โพสต์: ปิด"}</span></div>
+    <section><h3>6 แผนก (agent)</h3><div class="depts">${p.depts.map(d => `
+      <div class="dept ${d.state}"><span class="horse">${HORSE[d.dept]}</span><b>${esc(d.name_th)}</b>
+      <span class="chip">${STATE_TH[d.state] || d.state}</span><div class="msg">${esc(d.message)}${d.phrase ? " · " + esc(d.phrase) : ""}</div></div>`).join("")}
+    </div></section>
+    <section><h3>ภาพรวม</h3><div class="kpis">
+      <div class="kpi"><div class="v">${p.library_videos}</div><div class="l">วิดีโอในคลัง (${p.library_words.toLocaleString()} คำ)</div></div>
+      <div class="kpi"><div class="v">${sum(ph)}</div><div class="l">วลีทั้งหมด</div></div>
+      <div class="kpi"><div class="v">${(cl.stock||0)}/${(cl.posted||0)}</div><div class="l">คลิปในสต็อก / โพสต์แล้ว</div></div>
+      <div class="kpi"><div class="v">${(p.plays||0).toLocaleString()}</div><div class="l">ยอดเล่น (จำลอง)</div></div>
+    </div>
+    <p style="font-size:12px;margin:12px 0 4px">token วันนี้ ${p.tokens_today.toLocaleString()} / ${p.token_budget.toLocaleString()}</p>
+    <div class="bar"><i style="width:${pct}%"></i></div></section>
+    <section><h3>สถานะวลี</h3><div class="funnel">${["proposed","draft","queued","producing","done","failed"].map(s =>
+      `<div><b>${ph[s]||0}</b>${s}</div>`).join("")}</div></section>
+    <section><h3>ด่านตรวจ (ผ่าน %) · ส่งกลับแก้ ${p.reworks} ครั้ง</h3><div class="gates">${p.gates.map(g => {
+      const v = Math.round(100 * g.pass / g.n); return `<div class="gate"><div class="ring" style="--p:${v}"><span>${v}%</span></div>${g.gate}<br><small>${g.pass}/${g.n}</small></div>`;}).join("")}</div></section>
+    <section><h3>คลิปล่าสุด</h3><div class="clips">${clips.map(c => `<figure><a href="${c.url}" target="_blank"><img src="${c.url}" loading="lazy"></a>
+      <figcaption>#${c.id} ${esc(c.phrase)} · ${c.status}</figcaption></figure>`).join("") || "<small>ยังไม่มีคลิป</small>"}</div></section>
+    ${LIVE ? `<section><h3>สั่งงานด้วยมือ</h3><div class="run">${JOBS.map(j => `<button onclick="run('${p.id}','${j}')">▶ ${j}</button>`).join("")}</div></section>` : ""}
+    <section><h3>เหตุการณ์</h3><div class="feed">${events.map(e => `<div class="${e.level} ${e.kind}">
+      <span class="t">${e.ts.slice(11)}</span><span class="d">${HORSE[e.dept]||""} ${e.dept}</span><span>${esc(e.message)}</span></div>`).join("")}</div></section>
+  </div>`;
+}
+
+async function run(id, job) { await fetch(`/api/p/${id}/run/${job}`, {method:"POST"}); setTimeout(tick, 300); }
+
+async function tick() {
+  const ps = await get("/api/products");
+  const html = await Promise.all(ps.map(async p => product(p, await get(`/api/p/${p.id}/events`), await get(`/api/p/${p.id}/clips`))));
+  document.getElementById("app").innerHTML = html.join("");
+  document.getElementById("mode").textContent = LIVE ? "● live API" : "snapshot (static)";
+}
+tick(); setInterval(() => LIVE && tick(), 1500);
+</script>
+</body>
+</html>
