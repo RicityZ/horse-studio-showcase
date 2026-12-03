@@ -3,7 +3,7 @@
 **ระบบผลิตคลิปสอนวลีภาษาต่างประเทศแบบอัตโนมัติ ใช้ได้หลายภาษา** ระบบดึงบทพูดจริงจากวิดีโอ
 มาตัดเป็นคลิปสั้น แล้วโพสต์ลงเพจ Facebook วันละ 3 คลิป แยกเพจตามภาษา โดยไม่ต้องมีคนลงมือทำ
 
-> 🇬🇧 English: [README.md](README.md)
+> 🇬🇧 English: [README.md](README.md) · 🖥️ [ดูแดชบอร์ด demo](https://ricityz.github.io/horse-studio-showcase/)
 
 ![architecture](docs/assets/architecture.svg)
 

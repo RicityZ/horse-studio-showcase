@@ -3,7 +3,7 @@
 **An autonomous, multi-language studio that turns real video dialogue into short phrase-teaching
 clips and publishes them, three a day, one Facebook page per language, with no manual steps.**
 
-> 🇹🇭 ภาษาไทย: [README.th.md](README.th.md) · 🖥️ Live demo: run `python -m horse_demo serve --live` (see below), or open the static version in [`site/`](site/)
+> 🇹🇭 ภาษาไทย: [README.th.md](README.th.md) · 🖥️ **[Open the demo dashboard](https://ricityz.github.io/horse-studio-showcase/)** (static snapshot) · or run it live: `python -m horse_demo serve --live`
 
 ![architecture](docs/assets/architecture.svg)
 
